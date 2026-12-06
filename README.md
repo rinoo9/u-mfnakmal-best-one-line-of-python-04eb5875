@@ -13,3 +13,6 @@ import math;s={(round(20+5*t/6.28*math.cos(t)),round(10+2.5*t/6.28*math.sin(t)))
 ```
 
 Runs with plain `python3 main.py` — stdlib only, no dependencies.
+
+The picture comes from one set of points winding outward again and again until the arms fill the frame.
+Running main.py prints the spiral and saves the same text as entry.txt.
