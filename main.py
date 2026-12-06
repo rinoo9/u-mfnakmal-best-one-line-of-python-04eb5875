@@ -1,15 +1,38 @@
-import math, os
-s = {(round(20 + 5 * t / 6.28 * math.cos(t)), round(10 + 2.5 * t / 6.28 * math.sin(t))) for t in [i / 20 for i in range(503)]}
-art = '\n'.join(''.join('*' if (x, y) in s else ' ' for x in range(41)) for y in range(21))
+import math
+import os
+
+# An Archimedean spiral: the angle grows steadily and the radius grows
+# with it, so the points wind outward from the centre of the grid.
+TWO_PI = 6.28
+GRID_WIDTH = 41
+GRID_HEIGHT = 21
+STEP_COUNT = 503
+
+
+def spiral_points():
+    points = set()
+    for step in range(STEP_COUNT):
+        angle = step / 20
+        radius_x = 5 * angle / TWO_PI
+        radius_y = 2.5 * angle / TWO_PI
+        x = round(20 + radius_x * math.cos(angle))
+        y = round(10 + radius_y * math.sin(angle))
+        points.add((x, y))
+    return points
+
+
+def draw(points):
+    rows = []
+    for y in range(GRID_HEIGHT):
+        row = "".join("*" if (x, y) in points else " " for x in range(GRID_WIDTH))
+        rows.append(row)
+    return "\n".join(rows)
+
+
+art = draw(spiral_points())
+assert art.count("*") == 219, "spiral star count changed"
 print(art)
-out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-os.makedirs(out, exist_ok=True)
-open(os.path.join(out, "entry.txt"), "w").write(art)
-assert all(len(row) == 41 for row in art.split("\n")) and len(art.split("\n")) == 21
-
-# the curve winds outward as the angle grows, so each loop lands a little further from the middle
-# radius grows in step with the angle, which keeps the arms of the spiral evenly spaced
-# five hundred and three sample points trace the whole path across a grid forty-one wide and twenty-one tall
-
-# the picture is assembled row by row, top to bottom, with a star wherever the curve passes through
-# plain standard library only, so the same file runs anywhere python itself runs
+output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+os.makedirs(output_dir, exist_ok=True)
+with open(os.path.join(output_dir, "entry.txt"), "w") as handle:
+    handle.write(art)
