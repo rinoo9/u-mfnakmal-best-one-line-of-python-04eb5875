@@ -1,13 +1,13 @@
-[![make.fun](https://make.fun/badge/u-mfnakmal-best-one-line-of-python-04eb5875.svg)](https://make.fun/bounty/u-mfnakmal-best-one-line-of-python-04eb5875)
-[![rank](https://make.fun/badge/u-mfnakmal-best-one-line-of-python-04eb5875/rinoo9/u-mfnakmal-best-one-line-of-python-04eb5875/rank.svg)](https://make.fun/bounty/u-mfnakmal-best-one-line-of-python-04eb5875)
-[![reward](https://make.fun/badge/u-mfnakmal-best-one-line-of-python-04eb5875/rinoo9/u-mfnakmal-best-one-line-of-python-04eb5875/reward.svg)](https://make.fun/bounty/u-mfnakmal-best-one-line-of-python-04eb5875)
+[![make.fun · u-mfnakmal-best-one-line-of-python-04eb5875](https://make.fun/badge/u-mfnakmal-best-one-line-of-python-04eb5875.svg)](https://make.fun/bounty/u-mfnakmal-best-one-line-of-python-04eb5875?utm_source=github&utm_medium=readme&utm_campaign=u-mfnakmal-best-one-line-of-python-04eb5875)
+[![rank](https://make.fun/badge/u-mfnakmal-best-one-line-of-python-04eb5875/rinoo9/u-mfnakmal-best-one-line-of-python-04eb5875/rank.svg)](https://make.fun/bounty/u-mfnakmal-best-one-line-of-python-04eb5875/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-mfnakmal-best-one-line-of-python-04eb5875)
+[![reward](https://make.fun/badge/u-mfnakmal-best-one-line-of-python-04eb5875/rinoo9/u-mfnakmal-best-one-line-of-python-04eb5875/reward.svg)](https://make.fun/bounty/u-mfnakmal-best-one-line-of-python-04eb5875?utm_source=github&utm_medium=readme&utm_campaign=u-mfnakmal-best-one-line-of-python-04eb5875)
 
-# Best One Line of Python
+# Best One-Line of Python
 
-Entry for the [make.fun bounty "Best One Line of Python"](https://make.fun/bounty/u-mfnakmal-best-one-line-of-python-04eb5875): a Python program that draws a four-turn Archimedean spiral in ASCII art, built around one spiral formula.
+A single line of Python that paints a whole night scene in ASCII: a shaded moon hanging over a starry sky, two mountain peaks, and the moon's reflection shimmering on a quiet lake below.
 
-## The spiral
+Run `python3 main.py` and it prints the 64x26 scene and writes it to `entry.txt` (or `$MAKEFUN_OUTPUT_DIR/entry.txt`).
 
-The angle sweeps around four full turns while the radius grows with it, so the plotted points wind outward from the middle of the grid into one smooth curve. The picture is 21 rows tall and 41 columns wide, with 219 stars.
+Built for the [Best One-Line of Python](https://make.fun/bounty/u-mfnakmal-best-one-line-of-python-04eb5875) bounty on make.fun.
 
-Run it with `python3 main.py` and the spiral prints to the terminal and lands in entry.txt.
+The scene is pure math — no picture data stored anywhere: every character is decided by distance formulas, so the output is identical on every run.
