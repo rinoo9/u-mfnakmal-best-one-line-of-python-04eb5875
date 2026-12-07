@@ -1,23 +1,2 @@
-import os
-
-# A heart drawn by a single inequality: a point (x, y) sits inside the
-# classic heart curve exactly when (x**2 + y**2 - 1)**3 - x**2 * y**3 <= 0.
-# One nested comprehension below evaluates that test on a 41x21 grid.
-W, H = 41, 21
-
-art = "\n".join(
-    "".join(
-        "*" if ((c * 3 / (W - 1) - 1.5) ** 2 + (1.2 - r * 2.15 / (H - 1)) ** 2 - 1) ** 3
-        - (c * 3 / (W - 1) - 1.5) ** 2 * (1.2 - r * 2.15 / (H - 1)) ** 3 <= 0
-        else " "
-        for c in range(W)
-    )
-    for r in range(H)
-)
-
-assert art.count("*") == 457, "heart star count changed"
-print(art)
-out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-os.makedirs(out_dir, exist_ok=True)
-with open(os.path.join(out_dir, "entry.txt"), "w") as handle:
-    handle.write(art)
+import os;W,H=64,26;f=lambda x,y:(lambda d,r:'@'if d<=2.5 else'#'if d<=4 else'+'if d<=5 else'*'if y<9 and(x*7+y*13)%31==0 else'^'if 20>y>=r and y-r<1 else'#'if 20>y>=r else'~'if y>=20 and 44<=x<=52 and(x+y)%3==0 else'.'if y>=20 and(x*5+y)%11==0 else' ')(((x-48)**2+(y-5)**2*1.8)**.5,min(18-max(0,7-abs(x-13))*.9,18-max(0,9-abs(x-40))*.8));a='\n'.join(''.join(f(x,y)for x in range(W))for y in range(H));open(os.environ.get('MAKEFUN_OUTPUT_DIR','/output')+'/entry.txt','w').write(a+'\n');print(a)
+# night lake: shaded moon, stars, twin peaks, moonlit reflection on the water
